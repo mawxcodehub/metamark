@@ -68,3 +68,31 @@ test("vault", () => {
     /<mjx-container class="MathJax" jax="CHTML" display="true">/
   );
 });
+
+test("vault uses custom unifiedProcessorBuilder option", () => {
+  const { vaultPath } = setup();
+  let builderCalled = false;
+
+  const vaultData = m.obsidian.vault.process(vaultPath, {
+    unifiedProcessorBuilder() {
+      builderCalled = true;
+      return {
+        parse() {
+          return {
+            type: "root",
+            children: [],
+          };
+        },
+        processSync() {
+          return {
+            toString: () => "<p>custom-output</p>",
+          };
+        },
+      };
+    },
+  });
+
+  expect(builderCalled).toBe(true);
+  expect(vaultData.length).toBe(3);
+  expect(vaultData[0].html).toBe("<p>custom-output</p>");
+});

@@ -36,7 +36,9 @@ export function obsidianVaultProcess(
     },
   );
 
-  const processor = unifiedProcessorBuilder({ toLink });
+  const processorBuilder =
+    opts?.unifiedProcessorBuilder ?? unifiedProcessorBuilder;
+  const processor = processorBuilder({ toLink });
 
   // collect pages
   const pages: Metamark.Obsidian.Vault.FileData[] = [];
